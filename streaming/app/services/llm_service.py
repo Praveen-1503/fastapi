@@ -2,7 +2,6 @@ from google import genai
 from app.schemas.resume import Resume
 from dotenv import load_dotenv
 
-
 load_dotenv()
 
 client = genai.Client(
