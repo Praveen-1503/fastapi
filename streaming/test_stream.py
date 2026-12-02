@@ -8,9 +8,9 @@ def generate_text():
     words = ["Hello", " I", " am", " streaming"]
 
     for word in words:
-        yield word
-        time.sleep(0.4)  # Simulate a delay between words
+        yield f"data : {word}\n\n"
+        time.sleep(2)  # Simulate a delay between words
 
 @app.get("/stream")
 def stream():
-    return StreamingResponse(generate_text(), media_type="text/plain")
+    return StreamingResponse(generate_text(), media_type="text/event-stream")
